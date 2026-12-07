@@ -14,6 +14,7 @@
 
 - **직접 다운로드 (EPUB 3)**: [cuckoo-75-cents-v1.0.epub 내려받기](https://github.com/heavyuser-2023/cuckoo-75-cents/releases/download/v1.0/cuckoo-75-cents-v1.0.epub)
 - **릴리스 페이지**: [v1.0 정식 완결판 릴리스 보기](https://github.com/heavyuser-2023/cuckoo-75-cents/releases/tag/v1.0)
+- **저장소 파일 직접 보기**: [dist/cuckoo-75-cents-v1.0.epub](dist/cuckoo-75-cents-v1.0.epub)
 
 ---
 
@@ -43,3 +44,22 @@
 - **공급망 & 암호학 공격**: XZ Utils (`CVE-2024-3094`) 스타일 테스트 픽스처(`.bin`) 빌드 시점 링커 인젝션, 양자내성암호(`ML-KEM-768`, NIST FIPS 203) `DRBG` 난수 편향 백도어(Kleptography / `NOBUS`), `Ghidra`
 - **현대 사이버 첩보**: 북한 IT 위장 취업 조직(실시간 AI 딥페이크 면접 & 미국 현지 `KVM-over-IP` 노트북 팜), 중국 국가안전부(MSS) 4차 수집(4th-party collection)
 - **AI 안전 & 오픈소스 방어**: 자율 사이버 에이전트의 도구적 수렴(Instrumental Convergence), `Reproducible Builds`, `SLSA Level 3`, `Sigstore Cosign`, `YubiKey` PGP 서명
+
+---
+
+## 저장소 구조 및 로컬 EPUB 빌드
+
+```text
+cuckoo-75-cents/
+├── dist/                   # 최종 완결판 EPUB 3 전자책 (cuckoo-75-cents-v1.0.epub)
+├── manuscript/             # 통합 마크다운 원고, 장별 원고(chapters/), EPUB CSS
+├── publish/                # Velog 연재용 1~6화 파일, SEO 가이드, SNS 공유 초안
+├── assets/                 # 전자책 표지, 인스타 4:5 표지, 1~6화 16:9 썸네일
+└── scripts/                # 표지·썸네일 생성 Python 스크립트 및 Pandoc 빌드 스크립트
+```
+
+Pandoc이 설치되어 있다면 아래 명령으로 원고에서 EPUB 3 파일을 직접 다시 빌드할 수 있습니다.
+
+```bash
+./scripts/build_epub.sh
+```
